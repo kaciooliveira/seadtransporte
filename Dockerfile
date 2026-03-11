@@ -32,9 +32,6 @@ COPY --from=builder /app/routes ./routes
 COPY --from=builder /app/server.ts ./
 COPY --from=builder /app/tsconfig.json ./
 
-# Volume para persistência do banco
-VOLUME ["/data"]
-
 ENV NODE_ENV=production
 ENV DATA_DIR=/data
 ENV PORT=3000
