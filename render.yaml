@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sead-transporte
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: sead-db
+      mountPath: /data
+      sizeGB: 1
