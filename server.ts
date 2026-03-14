@@ -906,11 +906,17 @@ async function startServer() {
 
   // Dashboard Stats
   app.get('/api/dashboard/stats', (req, res) => {
-    const { month, year } = req.query;
+    const { month, year, dataInicio, dataFim } = req.query;
     
     let dateFilter = '';
     const params: any[] = [];
-    if (month && year) {
+
+    if (dataInicio && dataFim) {
+      // Filtro por período personalizado
+      dateFilter = 'AND v.data_saida >= ? AND v.data_saida <= ?';
+      params.push(dataInicio.toString(), dataFim.toString());
+    } else if (month && year) {
+      // Filtro por mês/ano
       dateFilter = 'AND strftime(\'%m\', v.data_saida) = ? AND strftime(\'%Y\', v.data_saida) = ?';
       params.push(month.toString().padStart(2, '0'), year.toString());
     }
